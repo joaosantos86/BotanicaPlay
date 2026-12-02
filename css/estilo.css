@@ -152,14 +152,14 @@ button { font: inherit; }
 .botao:active { transform: translateY(1px); }
 
 .botao-principal { background: var(--amarelo); color: #0F2A1C; }
-.botao-principal:hover { background: #F7DE80; }
+@media (hover: hover) { .botao-principal:hover { background: #F7DE80; } }
 
 .botao-secundario {
   background: transparent;
   border-color: var(--contorno);
   color: var(--texto);
 }
-.botao-secundario:hover { background: var(--superficie); }
+@media (hover: hover) { .botao-secundario:hover { background: var(--superficie); } }
 
 .botao-pequeno {
   min-height: 44px;
@@ -246,10 +246,12 @@ button { font: inherit; }
   text-decoration: none;
   transition: background-color .15s ease, transform .15s ease, border-color .15s ease;
 }
-.cartao-jogo:hover {
-  background: var(--superficie-hover);
-  border-color: var(--contorno);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .cartao-jogo:hover {
+    background: var(--superficie-hover);
+    border-color: var(--contorno);
+    transform: translateY(-2px);
+  }
 }
 .cartao-jogo h3 { font-size: 18px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
 .cartao-jogo p { margin: 0; font-size: 14px; color: var(--texto-apagado); }
@@ -413,7 +415,7 @@ button { font: inherit; }
   border: 1px solid var(--borda);
   color: var(--verde);
 }
-.carta:hover .carta-verso { background: var(--superficie-hover); }
+@media (hover: hover) { .carta:hover .carta-verso { background: var(--superficie-hover); } }
 .carta-verso .icone { width: 26px; height: 26px; }
 
 .carta-frente { transform: rotateY(180deg); }
@@ -523,7 +525,7 @@ button { font: inherit; }
   cursor: pointer;
   transition: background-color .15s ease, border-color .15s ease;
 }
-.pista:hover { background: var(--superficie-hover); }
+@media (hover: hover) { .pista:hover { background: var(--superficie-hover); } }
 .pista-num { min-width: 1.4em; font-weight: 600; color: var(--amarelo); }
 .pista.ativa { border-color: var(--amarelo); }
 .pista.resolvida { background: var(--acerto-fundo); border-color: var(--verde); color: var(--texto); }
@@ -564,7 +566,7 @@ button { font: inherit; }
   cursor: pointer;
   transition: background-color .12s ease, border-color .12s ease;
 }
-.letra:hover { background: var(--superficie-hover); }
+@media (hover: hover) { .letra:hover { background: var(--superficie-hover); } }
 .letra.encontrada { background: var(--acerto-fundo); border-color: var(--verde); color: var(--verde); }
 .letra.pendente { box-shadow: 0 0 0 2px var(--amarelo); }
 .letra.selecionando { background: var(--amarelo); border-color: var(--amarelo); color: var(--fundo); }
@@ -641,7 +643,7 @@ button { font: inherit; }
   cursor: pointer;
   transition: background-color .15s ease;
 }
-.tecla:hover:not([disabled]) { background: var(--superficie); }
+@media (hover: hover) { .tecla:hover:not([disabled]) { background: var(--superficie); } }
 .tecla[disabled] { cursor: default; }
 .tecla.certa { background: var(--acerto-fundo); border-color: var(--verde); color: var(--verde); }
 .tecla.errada { border-color: transparent; color: var(--erro); text-decoration: line-through; }
@@ -700,7 +702,7 @@ button { font: inherit; }
 .trilha .peca.ponta .peca-def { color: var(--texto); }
 
 button.peca { cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
-button.peca:hover { background: var(--superficie-hover); border-color: var(--contorno); }
+@media (hover: hover) { button.peca:hover { background: var(--superficie-hover); border-color: var(--contorno); } }
 .peca.tremer { animation: tremer .4s ease; border-color: var(--erro); }
 
 .mao {
@@ -803,7 +805,7 @@ button.peca:hover { background: var(--superficie-hover); border-color: var(--con
   -webkit-backface-visibility: hidden;
 }
 .flash-frente { background: var(--superficie); border: 1px solid var(--borda); }
-.flashcard:hover .flash-frente { background: var(--superficie-hover); }
+@media (hover: hover) { .flashcard:hover .flash-frente { background: var(--superficie-hover); } }
 .flashcard.aprendido .flash-frente { border-color: var(--verde); }
 .flash-verso { background: var(--texto); color: var(--fundo); transform: rotateY(180deg); }
 
@@ -883,7 +885,7 @@ button.peca:hover { background: var(--superficie-hover); border-color: var(--con
   cursor: pointer;
   transition: background-color .15s ease, border-color .15s ease;
 }
-.alternativa:hover:not([disabled]) { background: var(--superficie-hover); }
+@media (hover: hover) { .alternativa:hover:not([disabled]) { background: var(--superficie-hover); } }
 .alternativa[disabled] { cursor: default; opacity: .5; }
 .alt-letra {
   display: flex;
@@ -904,12 +906,64 @@ button.peca:hover { background: var(--superficie-hover); border-color: var(--con
 .alternativa.marcada-errada .alt-letra { background: var(--erro); color: var(--fundo); }
 
 /* ==========================================================
+   Ajustes de toque e mobile (valem em qualquer largura)
+   ========================================================== */
+/* Folhas da capa: o invólucro corta o que passa da tela e evita rolagem lateral no celular. */
+.decoracoes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+button, a, input { -webkit-tap-highlight-color: transparent; }
+button { touch-action: manipulation; }
+
+/* Áreas de toque de pelo menos 44px */
+.logo { min-height: 44px; }
+.flash-opcao { min-height: 44px; }
+
+/* Inputs com 16px ou mais: abaixo disso o iOS dá zoom ao focar. */
+.cc-celula input { font-size: clamp(16px, 2.4vw, 20px); }
+.cc-numero { font-size: clamp(8px, 1vw, 10px); }
+
+/* Pista da palavra ativa acima da grade das cruzadas */
+.pista-atual {
+  position: sticky;
+  top: 8px;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  min-height: 52px;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  background: var(--superficie);
+  border: 1.5px solid var(--amarelo);
+  border-radius: var(--raio-botao);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--texto);
+}
+.pista-atual .pista-num { flex: none; white-space: nowrap; }
+.pista-atual-vazia { color: var(--texto-apagado); }
+
+/* Dominó: a definição a encaixar fica visível enquanto se rola pelas peças. */
+.ponta-aberta {
+  position: sticky;
+  top: 8px;
+  z-index: 2;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, .45);
+}
+
+/* ==========================================================
    Responsivo
    ========================================================== */
 @media (max-width: 820px) {
   .layout-duplo { grid-template-columns: 1fr; }
-  .forca-layout { grid-template-columns: 1fr; gap: 24px; }
-  .planta svg { max-width: 150px; }
+  .forca-layout { grid-template-columns: 1fr; gap: 20px; }
+  .planta svg { max-width: 130px; }
+  .grade-cruzadas, .grade-caca { margin: 0 auto; }
 }
 
 @media (max-width: 640px) {
@@ -935,6 +989,63 @@ button.peca:hover { background: var(--superficie-hover); border-color: var(--con
   .acoes .botao { flex: 1 1 100%; }
   .placar .botao { flex: 1 1 auto; }
   .hero-subtitulo { font-size: 16px; }
+  .hero { padding: 8px 0 28px; }
+  .hero h1 { margin: 16px 0 12px; }
+
+  .cabecalho-jogo { margin-bottom: 20px; gap: 16px; }
+  .cabecalho-jogo h1 { font-size: 32px; }
+  .instrucao { font-size: 15px; }
+  .placar { gap: 8px; width: 100%; }
+  .caixa-placar { flex: 1 1 0; min-width: 0; padding: 8px 12px; }
+  .caixa-placar .valor { font-size: 22px; }
+  .placar .botao { flex: 1 1 100%; }
+
+  /* Grades: menos espaço entre casas = casas maiores para o dedo */
+  .grade-cruzadas { gap: 2px; }
+  .grade-caca { gap: 3px; }
+  .letra { border-radius: 6px; }
+
+  /* Forca: planta menor para o teclado caber sem rolar */
+  .planta svg { max-width: 96px; }
+  .forca-layout { gap: 12px; }
+  .dica { padding: 12px 14px; font-size: 15px; }
+  .palavra-forca { margin: 18px 0; }
+
+  /* Dominó: peças da trilha na largura toda e mais baixas */
+  .trilha { gap: 8px; }
+  .trilha .peca { width: 100%; min-height: 64px; }
+  .peca { min-height: 80px; }
+  .peca-termo { font-size: 16px; padding: 10px; }
+  .peca-def { padding: 10px 12px; }
+  .ponta-aberta { padding: 14px 16px; }
+  .ponta-aberta p { font-size: 18px; }
+
+  /* Verdadeiro ou falso / quiz */
+  .vf-cartao { padding: 18px; }
+  .vf-afirmacao { margin-bottom: 20px; }
+  .alternativa { padding: 10px 12px; gap: 12px; }
+
+  /* Flashcards */
+  .flash-face { padding: 20px; }
+  .flash-controles { gap: 8px; }
+  .flash-controles > .flash-nav:last-child { flex: 1 1 100%; }
+  .flash-controles > .flash-nav:last-child .botao { flex: 1 1 0; padding: 0 12px; font-size: 15px; white-space: nowrap; }
+}
+
+/* Celulares bem estreitos (320–359px) */
+@media (max-width: 359px) {
+  .container { padding: 16px; }
+  .topo .botao-pequeno { padding: 0 10px; gap: 6px; }
+  .logo { font-size: 15px; gap: 6px; }
+  .teclado { grid-template-columns: repeat(6, 1fr); }
+  .flash-controles .flash-nav:last-child .icone { display: none; }
+}
+
+/* Celular deitado: telas baixas */
+@media (max-height: 500px) and (orientation: landscape) {
+  .flashcard { aspect-ratio: auto; min-height: 220px; }
+  .planta svg { max-width: 110px; }
+  .pista-atual, .ponta-aberta { position: static; }
 }
 
 @media (prefers-reduced-motion: reduce) {

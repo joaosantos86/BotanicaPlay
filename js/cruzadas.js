@@ -121,6 +121,17 @@
       div.classList.toggle('foco', chave === celulaAtiva);
     });
     botoesPista.forEach((botao, i) => botao.classList.toggle('ativa', i === palavraAtiva));
+
+    /* Pista da palavra ativa logo acima da grade: no celular, a lista fica escondida pelo teclado. */
+    const elPistaAtual = document.getElementById('pista-atual');
+    if (palavraAtiva === null || celulaAtiva === null) {
+      elPistaAtual.innerHTML = '<span class="pista-atual-vazia">Toque numa casa ou numa pista para começar.</span>';
+    } else {
+      const p = PALAVRAS[palavraAtiva];
+      elPistaAtual.innerHTML = '<span class="pista-num"></span><span></span>';
+      elPistaAtual.firstChild.textContent = `${p.numero} ${p.direcao === 'h' ? 'horizontal' : 'vertical'}`;
+      elPistaAtual.lastChild.textContent = p.pista;
+    }
   }
 
   function atualizarPlacar() {
@@ -297,5 +308,6 @@
   });
 
   atualizarPlacar();
+  destacar();
   checarConclusao(false);
 })();
