@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palavras cruzadas · BotânicaPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topo">
+      <a class="botao botao-secundario botao-pequeno" href="index.html">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+        Voltar aos jogos
+      </a>
+      <a class="logo" href="index.html">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        BotânicaPlay
+      </a>
+    </header>
+
+    <main>
+      <div class="cabecalho-jogo">
+        <div>
+          <h1>Palavras cruzadas</h1>
+          <p class="instrucao">Escolha uma pista e digite a resposta na grade. Clique de novo na casa para trocar a direção.</p>
+        </div>
+        <div class="placar">
+          <div class="caixa-placar"><span class="rotulo">Palavras</span><span class="valor" id="contagem">0/6</span></div>
+          <button type="button" class="botao botao-principal" id="recomecar">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Recomeçar
+          </button>
+        </div>
+      </div>
+
+      <div class="vitoria" id="vitoria" role="status"></div>
+
+      <div class="layout-duplo">
+        <div>
+          <div class="grade-cruzadas" id="grade" role="group" aria-label="Grade das palavras cruzadas"></div>
+          <div class="acoes-grade">
+            <button type="button" class="botao botao-secundario" id="verificar">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+              Verificar letras
+            </button>
+          </div>
+        </div>
+        <div>
+          <h2 class="subtitulo-secao">Horizontais</h2>
+          <ul class="lista-pistas" id="pistas-h"></ul>
+          <h2 class="subtitulo-secao">Verticais</h2>
+          <ul class="lista-pistas" id="pistas-v"></ul>
+        </div>
+      </div>
+
+      <p class="nota">Acentos não entram na grade: ESTÔMATO vira ESTOMATO. As letras digitadas ficam salvas neste navegador.</p>
+    </main>
+  </div>
+
+  <script src="js/comum.js"></script>
+  <script src="js/cruzadas.js"></script>
+</body>
+</html>
