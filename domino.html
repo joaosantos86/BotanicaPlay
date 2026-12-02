@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dominó de conceitos · BotânicaPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topo">
+      <a class="botao botao-secundario botao-pequeno" href="index.html">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+        Voltar aos jogos
+      </a>
+      <a class="logo" href="index.html">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        BotânicaPlay
+      </a>
+    </header>
+
+    <main>
+      <div class="cabecalho-jogo">
+        <div>
+          <h1>Dominó de conceitos</h1>
+          <p class="instrucao">Cada peça tem um termo e a definição de outro. Escolha a peça cujo termo encaixa na definição aberta.</p>
+        </div>
+        <div class="placar">
+          <div class="caixa-placar"><span class="rotulo">Peças</span><span class="valor" id="pecas">0/7</span></div>
+          <div class="caixa-placar"><span class="rotulo">Erros</span><span class="valor" id="erros">0</span></div>
+          <button type="button" class="botao botao-principal" id="embaralhar">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Embaralhar
+          </button>
+        </div>
+      </div>
+
+      <div class="vitoria" id="vitoria" role="status"></div>
+
+      <h2 class="subtitulo-secao">Trilha</h2>
+      <ol class="trilha" id="trilha" aria-label="Peças já encaixadas"></ol>
+
+      <div class="ponta-aberta" id="ponta"></div>
+
+      <h2 class="subtitulo-secao" id="titulo-mao">Suas peças</h2>
+      <div class="mao" id="mao" role="group" aria-labelledby="titulo-mao"></div>
+
+      <p class="nota">Peças encaixadas ficam em verde. A borda amarela marca a ponta aberta da trilha.</p>
+    </main>
+  </div>
+
+  <script src="js/comum.js"></script>
+  <script src="js/domino.js"></script>
+</body>
+</html>
