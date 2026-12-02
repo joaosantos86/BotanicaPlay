@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BotânicaPlay · Jogos de Botânica</title>
+  <meta name="description" content="Jogos educativos de botânica: memória, palavras cruzadas, caça-palavras, forca, dominó, verdadeiro ou falso, flashcards e quiz de alternativas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="capa">
+
+  <!-- Folhas decorativas em traço fino -->
+  <svg class="decoracao decoracao-1" viewBox="0 0 200 260" aria-hidden="true" focusable="false">
+    <path d="M100 8C164 58 176 160 100 252 24 160 36 58 100 8Z"/>
+    <path d="M100 22v230"/>
+    <path d="M100 70 138 42M100 70 62 42M100 108 150 72M100 108 50 72M100 148 156 110M100 148 44 110M100 188 146 156M100 188 54 156M100 224 128 202M100 224 72 202"/>
+  </svg>
+  <svg class="decoracao decoracao-2" viewBox="0 0 200 260" aria-hidden="true" focusable="false">
+    <path d="M100 8C150 70 160 170 100 252 40 170 50 70 100 8Z"/>
+    <path d="M100 22v230"/>
+    <path d="M100 80 132 56M100 80 68 56M100 130 140 100M100 130 60 100M100 180 136 152M100 180 64 152"/>
+  </svg>
+  <svg class="decoracao decoracao-3" viewBox="0 0 200 260" aria-hidden="true" focusable="false">
+    <path d="M100 8C164 58 176 160 100 252 24 160 36 58 100 8Z"/>
+    <path d="M100 22v230"/>
+  </svg>
+
+  <div class="container">
+    <header class="topo">
+      <a class="logo" href="index.html">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        BotânicaPlay
+      </a>
+      <span class="topo-info">8 jogos · Biologia vegetal</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="etiqueta">APRENDA BRINCANDO</span>
+        <h1>Jogos de <span class="destaque">Botânica</span></h1>
+        <p class="hero-subtitulo">
+          <span class="termos">Xilema, floema, coifa, etileno…</span>
+          Escolha um jogo e descubra como as plantas funcionam, uma rodada de cada vez.
+        </p>
+        <div class="acoes">
+          <a class="botao botao-principal" href="#jogos">
+            Começar a jogar
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a class="botao botao-secundario" href="#jogos">Ver todos os jogos</a>
+        </div>
+      </section>
+
+      <section class="secao-jogos" id="jogos" aria-labelledby="titulo-jogos" tabindex="-1">
+        <h2 id="titulo-jogos" class="sr-only">Todos os jogos</h2>
+        <ul class="grade-jogos">
+          <li>
+            <a class="cartao-jogo" href="memoria.html">
+              <span class="icone-jogo cor-verde">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="11" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg>
+              </span>
+              <div>
+                <h3>Jogo da memória</h3>
+                <p>Encontre os pares entre termo e função.</p>
+                <span class="cartao-resumo" data-resumo="memoria"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="cartao-jogo" href="cruzadas.html">
+              <span class="icone-jogo cor-amarelo">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+              </span>
+              <div>
+                <h3>Palavras cruzadas</h3>
+                <p>Preencha a grade a partir de pistas curtas.</p>
+                <span class="cartao-resumo" data-resumo="cruzadas"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="cartao-jogo" href="caca-palavras.html">
+              <span class="icone-jogo cor-salmao">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              </span>
+              <div>
+                <h3>Caça-palavras com pistas</h3>
+                <p>Decifre a definição e ache a palavra na grade.</p>
+                <span class="cartao-resumo" data-resumo="caca-palavras"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="cartao-jogo" href="forca.html">
+              <span class="icone-jogo cor-verde">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m8 17 4-10 4 10"/><path d="M9.5 13.5h5"/></svg>
+              </span>
+              <div>
+                <h3>Forca botânica</h3>
+                <p>Adivinhe o termo letra por letra, com uma dica.</p>
+                <span class="cartao-resumo" data-resumo="forca"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="cartao-jogo" href="domino.html">
+              <span class="icone-jogo cor-amarelo">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 6v12"/><path d="M7 12h.01M16 10h.01M18 14h.01"/></svg>
+              </span>
+              <div>
+                <h3>Dominó de conceitos</h3>
+                <p>Encaixe cada definição no termo certo.</p>
+                <span class="cartao-resumo" data-resumo="domino"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="cartao-jogo" href="verdadeiro-falso.html">
+              <span class="icone-jogo cor-salmao">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 12 4 4 6-8"/><path d="m15 13 6 6"/><path d="m21 13-6 6"/></svg>
+              </span>
+              <div>
+                <h3>Verdadeiro ou falso</h3>
+                <p>Julgue a frase e veja a explicação.</p>
+                <span class="cartao-resumo" data-resumo="verdadeiro-falso"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="cartao-jogo" href="flashcards.html">
+              <span class="icone-jogo cor-verde">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="6" width="16" height="12" rx="2"/><path d="M6 3h14a2 2 0 0 1 2 2v10"/><path d="M8 12h4"/></svg>
+              </span>
+              <div>
+                <h3>Flashcards</h3>
+                <p>Vire o cartão e confira se lembrava a definição.</p>
+                <span class="cartao-resumo" data-resumo="flashcards"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="cartao-jogo" href="quiz.html">
+              <span class="icone-jogo cor-amarelo">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="6" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="5" cy="18" r="1.5"/><path d="M10 6h10M10 12h10M10 18h10"/></svg>
+              </span>
+              <div>
+                <h3>Quiz de alternativas</h3>
+                <p>Assinale a resposta certa entre quatro opções.</p>
+                <span class="cartao-resumo" data-resumo="quiz"></span>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/comum.js"></script>
+  <script src="js/inicio.js"></script>
+</body>
+</html>
